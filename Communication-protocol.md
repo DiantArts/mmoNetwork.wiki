@@ -59,10 +59,19 @@ Each message being sent is pushed into a specific queue on either the Main Threa
 The second step allow the client to claim to identify as a client of the protocol. This step is devided in 2 substeps.
 
 ### 1. Public keys
+To allow a secured connection and the possibility of sending crypted messages. Therefore, each connection contains a cipher, containing a private key, aswell a public key and the target public key.
+For the target key to be acquiered, as soon as the connection is established, both parties send their public keys. Those keys will be analysed as valid during the handshake.
+Once done, the handshake starts.
 
 ### 2. Handshake
+The server first compute a random value, encrypt it through the cipher and send it to the client.
 
-    // Identification (Client claiming to identify as a client of the protocol):
-    //     1. Both send the public key
-    //     2. The server sends an handshake encrypted
-    //     3. The client resolves and sends the handshake back encrypted
+The client, waiting for this random value to arrive receives it and encrypt it throught its owner cypher and the server's public key.
+
+Both the client and the server scramble the random value with a specific but common algorithm.
+
+The client encrypt the scambled value and send it back to the server.
+
+The server receives it and decrypt it, then compare its scrambled value with the one received.
+
+If the value are the same, then the handshake is validated, valitating the identification. If the value was false, it means that either the scambling of the value or one of the 2 public keys is invalid. The server then calls the method `onIdentificationDenied`, send a message `identificationDenied` and cuts the connection.
