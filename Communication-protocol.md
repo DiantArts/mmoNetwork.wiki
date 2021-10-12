@@ -48,14 +48,14 @@ The body is dynamically created and sent after the Header. Since the header disc
 
 
 # Connection Process
-## tcp connection
+## Tcp connection step
 The first step of a full connection to the server requires a tcp connection. Therefore, the client tries to connect to the fix tcp address of the server. From the server perspective, this connection is placed in a temporary queue of unvalidated connections. It will remain in this queue while the identification step isn't validated.
 
 For the communication, each message received is so is a specific thread refered here as the "Receiving Thread". once this message is fully received (Header then Body if there is one), this message is pushed into a queue that where the owner can pull the message. After pushing the message, the thread returns to receive new messages
 
 Each message being sent is pushed into a specific queue on either the Main Thread (where the user uses the client/server) or the Receiving Thread. This queue will be empited on the "Sending Thread". If the message were pushed into an empty queue, it instantly starts to send messages. If messages are pushed before the end of the send of the first message, those messages will be sent aswell, else, the thread stops.
 
-## identification steps
+## Identification steps
 The second step allow the client to claim to identify as a client of the protocol. This step is devided in 2 substeps.
 
 ### 1. Public keys
