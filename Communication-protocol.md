@@ -65,7 +65,7 @@ For the target key to be acquiered, as soon as the connection is established, bo
 Once done, the handshake starts.
 
 ### 2. Handshake
-The server first compute a random value, encrypt it through the cipher and send it to the client.
+The server first compute a random value, encrypt it through the cipher using the XSalsa20 algorithm and send it to the client.
 
 The client, waiting for this random value to arrive receives it and encrypt it throught its owner cypher and the server's public key.
 
