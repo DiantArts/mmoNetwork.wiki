@@ -44,7 +44,8 @@ They both contain a non null terminated array of char. `messageAll` relays the m
 Contains a target ID with which the client wishes to start a call. If the client were already being called, the message automatically turns into an `acceptCall` and the udp connection between both starts through the server. If the client weren't already being called, the target client receives a startCall from the server with the ID of the caller as argument.
 
 ## Body
-The body is dynamically created and sent after the Header. Since the header discribs the size of the body, having a dynamic size isn't a problem, the connection just 
+The body is dynamically created and sent after the Header. Since the header discribs the size of the body, having a dynamic size isn't a problem, the connection just receives the exact number of byte needed to fit the body.
+The body is composed of a class Message (containing a vector of std::byte) where it is possible to insert and extract data. The messages works as FIFO stack (first in, first out).
 
 
 # Connection Process
