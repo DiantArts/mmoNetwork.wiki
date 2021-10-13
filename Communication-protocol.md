@@ -12,12 +12,12 @@ The Header of the packet is composed of 3 fields encoded on 4 bytes (32bits):
 The `type` of a message is an unsigned integer on a single byte (8 bits).
 
 0. `error`
-0. `identificationAccepted` -> <udpPortNumber>
+0. `identificationAccepted`
 0. `identificationDenied`
-0. `ping` -> <timeSent>
-0. `message` -> [targetID] <message>
-0. `messageAll` -> <message>
-0. `startCall` -> <targetID>
+0. `ping` \<timeSent>
+0. `message` \<targetID> \<message>
+0. `messageAll` \<message>
+0. `startCall` \<targetID> \<udpAddr>
 
 ### Field of kind `protocol` (might me removed later, but uses unused the byte anyway)
 The `type` of a message is an unsigned integer on a single byte (8 bits), describing which protocol have been used to send the message.
@@ -41,7 +41,7 @@ A `ping` is only used to check the delay between a message being sent and its re
 They both contain a non null terminated array of char. `messageAll` relays the message contained to all clients except the sender while `message` contains an ID when sent to the server and is relayed to the only client matching this ID without the ID.
 
 0. `stratCall`
-Contains a target ID with which the client wishes to start a call. If the client were already being called, the message automatically turns into an `acceptCall` and the udp connection between both starts through the server. If the client weren't already being called, the target client receives a startCall from the server with the ID of the caller as argument.
+Contains a target ID with which the client wishes to start a call and the udp of the sender client. If the client were already being called, the message automatically turns into an `acceptCall` and the udp connection between both starts after the accept call is transfered to the original caller. If the client weren't already being called, the target client receives a startCall from the server with the ID and the udpPort of the caller as argument.
 
 ## Body
 The body is dynamically created and sent after the Header. Since the header discribs the size of the body, having a dynamic size isn't a problem, the connection just receives the exact number of byte needed to fit the body.
