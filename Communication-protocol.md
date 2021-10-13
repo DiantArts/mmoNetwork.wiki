@@ -21,7 +21,7 @@ The `type` of a message is an unsigned integer on a single byte (8 bits).
 0. `incommingCall` \<callerID> \<callerUdpAddr>
 0. `refuseCall` \<callerID>
 
-### Field of kind `protocol` (might me removed later, but uses unused the byte anyway)
+### Field of kind `protocol` (might be removed later, but uses an unused byte anyway)
 The `type` of a message is an unsigned integer on a single byte (8 bits), describing which protocol have been used to send the message.
 
 ### Field of kind `size`
