@@ -12,7 +12,7 @@ The Header of the packet is composed of 3 fields encoded on 4 bytes (32bits):
 The `type` of a message is an unsigned integer on a single byte (8 bits).
 
 0. `error`
-0. `identificationAccepted`
+0. `identificationAccepted` \<id>
 0. `identificationDenied`
 0. `ping` \<timeSent>
 0. `message` \<targetID> \<message>
