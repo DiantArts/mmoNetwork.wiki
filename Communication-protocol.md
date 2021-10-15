@@ -19,6 +19,7 @@ The `type` of a message is an unsigned integer on a single byte (8 bits).
 0. `messageAll` \<message>
 0. `startCall` \<udpPort> \<targetID>
 0. `incommingCall` \<callerUdpPort> \<callerUdpAddr> \<callerID>
+0. `acceptCall` \<callerUdpPort> \<callerUdpAddr> [\<callerID>]
 0. `refuseCall` \<callerID>
 
 ### Field of kind `protocol` (might be removed later, but uses an unused byte anyway)
