@@ -39,10 +39,10 @@ In case of a denie, they both disconnect.
 ### `ping`
 A `ping` is only used to check the delay between a message being sent and its response from the server.
 
-0. `message` and `messageAll`
+### `message` and `messageAll`
 They both contain a non null terminated array of char. `messageAll` relays the message contained to all clients except the sender while `message` contains an ID when sent to the server and is relayed to the only client matching this ID without the ID.
 
-0. `startCall`, `incommingCall` and `refuseCall`
+### `startCall`, `incommingCall` and `refuseCall`
 Contains the caller udp addr aswell as the target ID with which the client wishes to start a call. If the client was already being called, it accept the call after sending a `startCall` back to the original caller and the udp connection between both starts as peer to peer. If the client wasn't already being called, the target client can either accept with `startCall` or refuse with `refuseCall`.
 
 ## Body
