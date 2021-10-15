@@ -17,8 +17,8 @@ The `type` of a message is an unsigned integer on a single byte (8 bits).
 0. `ping` \<timeSent>
 0. `message` \<targetID> \<message>
 0. `messageAll` \<message>
-0. `startCall` \<targetID> \<udpAddr>
-0. `incommingCall` \<callerID> \<callerUdpAddr>
+0. `startCall` \<targetID> \<udpPort>
+0. `incommingCall` \<callerID> \<callerUdpAddr> \<callerUdpPort>
 0. `refuseCall` \<callerID>
 
 ### Field of kind `protocol` (might be removed later, but uses an unused byte anyway)
