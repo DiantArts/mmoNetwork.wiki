@@ -17,10 +17,6 @@ The `type` of a message is an unsigned integer on a single byte (8 bits).
 0. `ping` \<timeSent>
 0. `message` \<targetID> \<message>
 0. `messageAll` \<message>
-0. `startCall` \<udpPort> \<targetID>
-0. `incommingCall` \<callerUdpPort> \<callerUdpAddr> \<callerID>
-0. `acceptCall` \<callerUdpPort> \<callerUdpAddr> [\<callerID>]
-0. `refuseCall` \<callerID>
 
 ### Field of kind `protocol` (might be removed later, but uses an unused byte anyway)
 The `type` of a message is an unsigned integer on a single byte (8 bits), describing which protocol have been used to send the message.
@@ -42,9 +38,6 @@ A `ping` is only used to check the delay between a message being sent and its re
 
 ### `message` and `messageAll`
 They both contain a non null terminated array of char. `messageAll` relays the message contained to all clients except the sender while `message` contains an ID when sent to the server and is relayed to the only client matching this ID without the ID.
-
-### `startCall`, `incommingCall` and `refuseCall`
-Contains the caller udp addr aswell as the target ID with which the client wishes to start a call. If the client was already being called, it accept the call after sending a `startCall` back to the original caller and the udp connection between both starts as peer to peer. If the client wasn't already being called, the target client can either accept with `startCall` or refuse with `refuseCall`.
 
 ## Body
 The body is dynamically created and sent after the Header. Since the header discribs the size of the body, having a dynamic size isn't a problem, the connection just receives the exact number of byte needed to fit the body.
@@ -79,3 +72,6 @@ The client encrypt the scambled value and send it back to the server.
 The server receives it and decrypt it, then compare its scrambled value with the one received.
 
 If the value are the same, then the handshake is validated, valitating the identification. If the value was false, it means that either the scambling of the value or one of the 2 public keys is invalid. The server then calls the method `onIdentificationDenied`, send a message `identificationDenied` and cuts the connection.
+
+## Authentifications steps
+The third step allow the client to claim a secured name. The client must send his nickname and his password in order to be valited or rejected by the server.
