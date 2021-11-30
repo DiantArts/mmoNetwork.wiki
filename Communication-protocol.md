@@ -2,45 +2,36 @@
 A packet is composed of a Header and a Body, both sent seperatly.
 
 ## Header
-The Header of the packet is composed of 3 fields encoded on 4 bytes (32bits):
+The Header of the packet is composed of 3 fields encoded on 48bits:
 ```
-[--------][--------][----------------] bits
-   type    protocol        size
+[----------------][----------------][----------------] bits
+       type             size             protocol
 ```
 
 ### Field of kind `type`
-The `type` of a message is an unsigned integer on a single byte (8 bits).
-
-0. `error`
-0. `identificationAccepted` \<id>
-0. `identificationDenied`
-0. `ping` \<timeSent>
-0. `message` \<targetID> \<message>
-0. `messageAll` \<message>
-
-### Field of kind `protocol` (might be removed later, but uses an unused byte anyway)
-The `type` of a message is an unsigned integer on a single byte (8 bits), describing which protocol have been used to send the message.
+The `type` of a message is an unsigned integer on 16 bits.
+The user of the class Message must provide an enumeration containing the member last.
+The first system type is equal to last + 1.
+System types:
+0. error
+0. publicKey \key
+0. proposeHandshake \value
+0. resolveHandshake \value
+0. identificationAccepted \id
+0. identificationDenied
+0. authentification \name \password
+0. authentificationAccepted
+0. authentificationDenied
+0. ping
 
 ### Field of kind `size`
 The `size` of a message is an unsigned integer on two bytes (16 bits), describing the size of the body comming next.
 
-
-
-# Message types
-
-### `identificationAccepted` and `identificationDenied`
-After the identification process have been executed, the server either accepts or denies the identification of the client.
-If the Client is accpeted, `identificationAccepted` will be sent containing the Udp port number where the client can send its udp data to.
-In case of a denie, they both disconnect.
-
-### `ping`
-A `ping` is only used to check the delay between a message being sent and its response from the server.
-
-### `message` and `messageAll`
-They both contain a non null terminated array of char. `messageAll` relays the message contained to all clients except the sender while `message` contains an ID when sent to the server and is relayed to the only client matching this ID without the ID.
+### Field of kind `protocol`
+The `type` of a message is an unsigned integer on a two bytes (16 bits) (because the last byte would be unused anyway (linux padding), describing which protocol have been used to send the message.
 
 ## Body
-The body is dynamically created and sent after the Header. Since the header discribs the size of the body, having a dynamic size isn't a problem, the connection just receives the exact number of byte needed to fit the body.
+The body is dynamically created and sent after the Header. Since the header discribes the size of the body, having a dynamic size isn't a problem, the connection just receives the exact number of byte needed to fit the body.
 The body is composed of a class Message (containing a vector of std::byte) where it is possible to insert and extract data. The messages works as FIFO stack (first in, first out).
 
 
@@ -75,3 +66,5 @@ If the value are the same, then the handshake is validated, valitating the ident
 
 ## Authentifications steps
 The third step allow the client to claim a secured name. The client must send his nickname and his password in order to be valited or rejected by the server.
+
+Once everything is done, both client and server share the udp port they use for the connection, so the connection ultimatly consist in a tcp + udp connection.
